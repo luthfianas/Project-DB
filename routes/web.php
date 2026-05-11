@@ -8,23 +8,19 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\CategoryController;
 
-
-
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/event/1', [EventController::class, 'show'])->name('events.show');
+Route::get('/event/{id}', [EventController::class, 'show'])->name('events.show');
 
 Route::get('/checkout', [EventController::class, 'checkout'])->name('checkout');
 
 Route::get('/my-ticket', [TicketController::class, 'index'])->name('ticket');
 
-
-
 Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/events', [AdminEventController::class, 'index'])->name('events');
+    Route::resource('events', AdminEventController::class);
 
     Route::get('/transactions', function () {
         return view('admin.transaction');
