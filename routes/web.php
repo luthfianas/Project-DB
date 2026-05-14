@@ -4,28 +4,112 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\TicketController;
+
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\PartnerController;
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
+/*
+|--------------------------------------------------------------------------
+| USER ROUTES
+|--------------------------------------------------------------------------
+*/
 
-Route::get('/event/{id}', [EventController::class, 'show'])->name('events.show');
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
-Route::get('/checkout', [EventController::class, 'checkout'])->name('checkout');
+Route::get('/event/{id}', [EventController::class, 'show'])
+    ->name('events.show');
 
-Route::get('/my-ticket', [TicketController::class, 'index'])->name('ticket');
+Route::get('/checkout', [EventController::class, 'checkout'])
+    ->name('checkout');
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::get('/my-ticket', [TicketController::class, 'index'])
+    ->name('ticket');
 
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+/*
+|--------------------------------------------------------------------------
+| ADMIN ROUTES
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+
+    /*
+    |--------------------------------------------------------------------------
+    | DASHBOARD
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/',
+        [DashboardController::class, 'index'])
+        ->name('dashboard');
+
+    /*
+    |--------------------------------------------------------------------------
+    | EVENTS CRUD
+    |--------------------------------------------------------------------------
+    */
 
     Route::resource('events', AdminEventController::class);
+
+    /*
+    |--------------------------------------------------------------------------
+    | TRANSACTION
+    |--------------------------------------------------------------------------
+    */
 
     Route::get('/transactions', function () {
         return view('admin.transaction');
     })->name('transaction');
 
-    Route::get('/categories', [CategoryController::class, 'index'])->name('categories');
+    /*
+    |--------------------------------------------------------------------------
+    | CATEGORY
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/categories',
+        [CategoryController::class, 'index'])
+        ->name('categories');
+
+    /*
+    |--------------------------------------------------------------------------
+    | PARTNER CRUD
+    |--------------------------------------------------------------------------
+    */
+
+    // READ
+    Route::get('/partners',
+        [PartnerController::class, 'index'])
+        ->name('partners.index');
+
+    // CREATE FORM
+    Route::get('/partners/create',
+        [PartnerController::class, 'create'])
+        ->name('partners.create');
+
+    // STORE DATA
+    Route::post('/partners/store',
+        [PartnerController::class, 'store'])
+        ->name('partners.store');
+
+    // EDIT FORM
+    Route::get('/partners/{id}/edit',
+        [PartnerController::class, 'edit'])
+        ->name('partners.edit');
+
+    // UPDATE DATA
+    Route::put('/partners/{id}',
+        [PartnerController::class, 'update'])
+        ->name('partners.update');
+
+    // DELETE DATA
+    Route::delete('/partners/{id}',
+        [PartnerController::class, 'destroy'])
+        ->name('partners.destroy');
 
 });
