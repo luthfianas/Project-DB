@@ -171,28 +171,97 @@
     </section>
 
     {{-- Partners Section --}}
-    <section class="max-w-7xl mx-auto px-6 py-20 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl">
-        <div class="mb-12">
-            <h2 class="text-3xl font-extrabold mb-2">Didukung Oleh Partner Terpercaya</h2>
-            <p class="text-slate-500 font-medium">Platform kami bekerja sama dengan berbagai mitra strategis untuk memberikan pengalaman terbaik</p>
-        </div>
+    <section class="py-24 relative overflow-hidden">
+        <!-- Decorative Background -->
+        <div class="absolute inset-0 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50"></div>
+        
+        <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
 
-        @if($partners->count() > 0)
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-            @foreach($partners as $partner)
-            <div class="flex items-center justify-center p-8 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
-                <img src="{{ $partner->logo_url }}" 
-                     alt="{{ $partner->name }}"
-                     class="max-h-16 max-w-full object-contain"
-                     title="{{ $partner->name }}">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-sm font-bold uppercase tracking-wider mb-4">
+                    <i class="fa-solid fa-handshake mr-2"></i>Mitra Strategis
+                </div>
+                
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
+                    Dipercaya Oleh Ribuan Mitra
+                </h2>
+                
+                <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                    Kolaborasi dengan brand terkemuka untuk memberikan nilai terbaik kepada pengunjung acara Anda
+                </p>
             </div>
-            @endforeach
+
+            <!-- Partners Grid -->
+            @if($partners->count() > 0)
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                @foreach($partners as $partner)
+                <div class="group relative">
+                    <!-- Card -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    
+                    <div class="relative bg-white rounded-2xl border border-slate-200 p-8 h-40 flex flex-col items-center justify-center shadow-sm hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                        <!-- Partner Logo Container -->
+                        <div class="flex-1 flex items-center justify-center w-full mb-3">
+                            <img src="{{ $partner->logo_url }}" 
+                                 alt="{{ $partner->name }}"
+                                 class="max-h-20 max-w-[90%] object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                                 title="{{ $partner->name }}">
+                        </div>
+                        
+                        <!-- Partner Name -->
+                        <p class="text-sm font-semibold text-slate-800 text-center group-hover:text-white transition-colors duration-300 truncate px-2">
+                            {{ $partner->name }}
+                        </p>
+                    </div>
+
+                    <!-- Hover Highlight -->
+                    <div class="absolute inset-0 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
+                </div>
+                @endforeach
+            </div>
+
+            <!-- Stats Section Below Partners -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="text-4xl font-black text-indigo-600 mb-2">{{ $partners->count() }}+</div>
+                    <p class="text-slate-600 font-semibold">Partner Aktif</p>
+                </div>
+                
+                <div class="text-center p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="text-4xl font-black text-purple-600 mb-2">500+</div>
+                    <p class="text-slate-600 font-semibold">Event Diselenggarakan</p>
+                </div>
+                
+                <div class="text-center p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="text-4xl font-black text-pink-600 mb-2">100K+</div>
+                    <p class="text-slate-600 font-semibold">Pengunjung Puas</p>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="mt-16 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl p-12 text-center">
+                <h3 class="text-3xl font-bold text-white mb-4">Jadilah Partner Kami</h3>
+                <p class="text-indigo-100 text-lg mb-8 max-w-2xl mx-auto">
+                    Bergabunglah dengan ratusan mitra dan tingkatkan visibilitas brand Anda di platform kami
+                </p>
+                <a href="#" class="inline-block px-8 py-4 bg-white text-indigo-600 rounded-2xl font-bold text-lg hover:bg-slate-100 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
+                    <i class="fa-solid fa-star mr-2"></i>Hubungi Kami Sekarang
+                </a>
+            </div>
+
+            @else
+            <div class="text-center py-20 bg-white rounded-3xl border border-slate-200">
+                <div class="mb-4">
+                    <i class="fa-solid fa-handshake text-5xl text-slate-300"></i>
+                </div>
+                <p class="text-xl text-slate-500 font-semibold">Belum ada partner yang ditampilkan</p>
+                <p class="text-slate-400 mt-2">Partner akan segera bergabung dengan platform kami</p>
+            </div>
+            @endif
         </div>
-        @else
-        <div class="text-center py-12">
-            <p class="text-slate-500 font-medium">Belum ada partner yang ditampilkan</p>
-        </div>
-        @endif
     </section>
 
 @endsection
