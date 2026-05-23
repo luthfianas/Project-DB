@@ -182,16 +182,13 @@
             <!-- Header -->
             <div class="text-center mb-16">
                 <div class="inline-block px-4 py-1.5 bg-indigo-100 text-indigo-700 rounded-full text-sm font-bold uppercase tracking-wider mb-4">
-                    <i class="fa-solid fa-handshake mr-2"></i>Mitra Strategis
+                    <i class="fa-solid fa-handshake mr-2"></i>MITRA KAMI
                 </div>
                 
                 <h2 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
-                    Dipercaya Oleh Ribuan Mitra
+                    Sponsor & Partner
                 </h2>
                 
-                <p class="text-xl text-slate-600 max-w-2xl mx-auto">
-                    Kolaborasi dengan brand terkemuka untuk memberikan nilai terbaik kepada pengunjung acara Anda
-                </p>
             </div>
 
             <!-- Partners Grid -->
@@ -221,35 +218,6 @@
                     <div class="absolute inset-0 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 opacity-0 group-hover:opacity-5 transition-opacity duration-300"></div>
                 </div>
                 @endforeach
-            </div>
-
-            <!-- Stats Section Below Partners -->
-            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="text-center p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
-                    <div class="text-4xl font-black text-indigo-600 mb-2">{{ $partners->count() }}+</div>
-                    <p class="text-slate-600 font-semibold">Partner Aktif</p>
-                </div>
-                
-                <div class="text-center p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
-                    <div class="text-4xl font-black text-purple-600 mb-2">500+</div>
-                    <p class="text-slate-600 font-semibold">Event Diselenggarakan</p>
-                </div>
-                
-                <div class="text-center p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
-                    <div class="text-4xl font-black text-pink-600 mb-2">100K+</div>
-                    <p class="text-slate-600 font-semibold">Pengunjung Puas</p>
-                </div>
-            </div>
-
-            <!-- CTA Section -->
-            <div class="mt-16 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl p-12 text-center">
-                <h3 class="text-3xl font-bold text-white mb-4">Jadilah Partner Kami</h3>
-                <p class="text-indigo-100 text-lg mb-8 max-w-2xl mx-auto">
-                    Bergabunglah dengan ratusan mitra dan tingkatkan visibilitas brand Anda di platform kami
-                </p>
-                <a href="#" class="inline-block px-8 py-4 bg-white text-indigo-600 rounded-2xl font-bold text-lg hover:bg-slate-100 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
-                    <i class="fa-solid fa-star mr-2"></i>Hubungi Kami Sekarang
-                </a>
             </div>
 
             @else

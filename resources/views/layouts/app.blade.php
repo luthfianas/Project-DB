@@ -52,10 +52,26 @@
                     </div>
                     <span class="text-2xl font-bold text-white">AmikomEventHub</span>
                 </div>
-                <p class="max-w-xs text-indigo-300">
-                    Platform reservasi tiket event online terbaik.
-                </p>
+                <p class="max-w-xs text-indigo-300">Platform reservasi tiket event online terbaik untuk mahasiswa dan penyelenggara profesional.</p>
             </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">Navigasi</h4>
+                <ul class="space-y-4">
+                    <li><a href="/" class="hover:text-white transition">Home</a></li>
+                    <li><a href="/#events" class="hover:text-white transition">Semua Event</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cara Bayar</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">Hubungi Kami</h4>
+                <ul class="space-y-4">
+                    <li>support@amikomeventhub.com</li>
+                    <li>+62 812 3456 7890</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-12 mt-12 border-t border-indigo-800 text-center text-indigo-400 text-sm">
+            &copy; 2024 AmikomEventHub. Built with Laravel & Tailwind CSS.
         </div>
     </footer>
 
