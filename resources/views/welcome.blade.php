@@ -170,4 +170,29 @@
         </div>
     </section>
 
+    {{-- Partners Section --}}
+    <section class="max-w-7xl mx-auto px-6 py-20 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-3xl">
+        <div class="mb-12">
+            <h2 class="text-3xl font-extrabold mb-2">Didukung Oleh Partner Terpercaya</h2>
+            <p class="text-slate-500 font-medium">Platform kami bekerja sama dengan berbagai mitra strategis untuk memberikan pengalaman terbaik</p>
+        </div>
+
+        @if($partners->count() > 0)
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            @foreach($partners as $partner)
+            <div class="flex items-center justify-center p-8 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <img src="{{ $partner->logo_url }}" 
+                     alt="{{ $partner->name }}"
+                     class="max-h-16 max-w-full object-contain"
+                     title="{{ $partner->name }}">
+            </div>
+            @endforeach
+        </div>
+        @else
+        <div class="text-center py-12">
+            <p class="text-slate-500 font-medium">Belum ada partner yang ditampilkan</p>
+        </div>
+        @endif
+    </section>
+
 @endsection

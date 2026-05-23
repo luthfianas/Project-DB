@@ -22,8 +22,20 @@
     {{-- Main Card --}}
     <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
         
-        {{-- Card Header --}}
+        {{-- Card Header with Search --}}
         <div class="px-6 py-4 border-b border-gray-100 bg-white">
+            <form method="GET" action="{{ route('admin.partners.index') }}" class="mb-4">
+                <div class="relative">
+                    <input type="text"
+                        name="search"
+                        value="{{ request('search') }}"
+                        placeholder="Cari nama partner..."
+                        class="w-full pl-10 pr-4 py-2.5 text-sm border border-gray-200 rounded-lg focus:ring-1 focus:ring-blue-600 outline-none transition">
+                    
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                </div>
+            </form>
+            
             <div class="flex items-center">
                 <div class="p-2 bg-blue-50 rounded-lg mr-3">
                     <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -46,7 +58,7 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
-                    @foreach($partners as $partner)
+                    @forelse($partners as $partner)
                     <tr class="hover:bg-gray-50 transition-colors duration-150">
                         <td class="px-6 py-4 text-sm text-gray-500 text-center font-medium">
                             {{ $loop->iteration }}
@@ -91,7 +103,13 @@
                             </div>
                         </td>
                     </tr>
-                    @endforeach
+                    @empty
+                    <tr>
+                        <td colspan="4" class="px-6 py-8 text-center text-gray-500">
+                            Tidak ada partner. <a href="{{ route('admin.partners.create') }}" class="text-blue-600 font-medium hover:underline">Tambah sekarang</a>
+                        </td>
+                    </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

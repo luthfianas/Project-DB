@@ -72,9 +72,35 @@ Route::prefix('admin')
     |--------------------------------------------------------------------------
     */
 
+    // READ
     Route::get('/categories',
         [CategoryController::class, 'index'])
         ->name('categories');
+
+    // CREATE FORM
+    Route::get('/categories/create',
+        [CategoryController::class, 'create'])
+        ->name('categories.create');
+
+    // STORE DATA
+    Route::post('/categories/store',
+        [CategoryController::class, 'store'])
+        ->name('categories.store');
+
+    // EDIT FORM
+    Route::get('/categories/{id}/edit',
+        [CategoryController::class, 'edit'])
+        ->name('categories.edit');
+
+    // UPDATE DATA
+    Route::put('/categories/{id}',
+        [CategoryController::class, 'update'])
+        ->name('categories.update');
+
+    // DELETE DATA
+    Route::delete('/categories/{id}',
+        [CategoryController::class, 'destroy'])
+        ->name('categories.destroy');
 
     /*
     |--------------------------------------------------------------------------
