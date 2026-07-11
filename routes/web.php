@@ -1,8 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\TicketController;
 
 use App\Http\Controllers\Admin\AuthController;
@@ -10,38 +12,58 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\PartnerController;
+use App\Http\Controllers\Admin\TransactionController;
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
 
-// Route Detail Event (Sesuai Modul P9)
+// =========================
+// PUBLIC ROUTES
+// =========================
+
+// Detail Event
 Route::get('/events/{event}', [EventController::class, 'show'])
     ->name('events.show');
 
-// Route Checkout
-Route::get('/checkout/{id}', [EventController::class, 'checkout'])
-    ->name('checkout');
+// Checkout
+Route::get('/checkout/{event}', [CheckoutController::class, 'create'])
+    ->name('checkout.create');
 
+Route::post('/checkout/{event}', [CheckoutController::class, 'store'])
+    ->name('checkout.store');
+
+// Tiket Saya
 Route::get('/my-ticket', [TicketController::class, 'index'])
     ->name('ticket');
 
+// =========================
+// ADMIN ROUTES
+// =========================
+
 Route::prefix('admin')->name('admin.')->group(function () {
 
-    // Login Admin
-    Route::get('login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('login', [AuthController::class, 'login'])->name('login.post');
-    Route::post('logout', [AuthController::class, 'logout'])->name('logout');
+    // Login
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.post');
+
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
 
     Route::middleware(['admin'])->group(function () {
 
+        // Dashboard
         Route::get('/', [DashboardController::class, 'index'])
             ->name('dashboard');
 
+        // Event
         Route::resource('events', AdminEventController::class);
 
-        Route::get('/transactions', function () {
-            return view('admin.transaction');
-        })->name('transaction');
+        // Transaction
+        Route::get('/transactions', [TransactionController::class, 'index'])
+            ->name('transactions.index');
 
         // Category
         Route::get('/categories', [CategoryController::class, 'index'])
@@ -80,7 +102,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::delete('/partners/{id}', [PartnerController::class, 'destroy'])
             ->name('partners.destroy');
-
     });
-
 });
