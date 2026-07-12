@@ -8,14 +8,22 @@
     <div class="lg:col-span-1">
         <div class="sticky top-32">
 
-            <img src="{{ ($event->poster_path && Storage::disk('public')->exists($event->poster_path))
-                ? asset('storage/' . $event->poster_path)
-                : 'https://placehold.co/200x600' }}"
-                alt="{{ $event->title }}"
-                class="w-full rounded-[2.5rem] shadow-2xl border-8 border-white object-cover aspect-[3/4]">
+            @if($event->poster_path)
+                <img
+                    src="{{ asset($event->poster_path) }}"
+                    alt="{{ $event->title }}"
+                    class="w-full rounded-[2.5rem] shadow-2xl border-8 border-white object-cover aspect-[3/4]">
+            @else
+                <img
+                    src="https://placehold.co/200x600"
+                    alt="No Image"
+                    class="w-full rounded-[2.5rem] shadow-2xl border-8 border-white object-cover aspect-[3/4]">
+            @endif
 
             <div class="mt-8 p-6 bg-white rounded-3xl border border-slate-100 shadow-sm">
-                <h4 class="font-bold mb-4">Penyelenggara</h4>
+                <h4 class="font-bold mb-4">
+                    Penyelenggara
+                </h4>
 
                 <div class="flex items-center gap-4">
 
@@ -28,6 +36,7 @@
                         <p class="font-bold text-slate-800">
                             Amikom Event Hub
                         </p>
+
                         <p class="text-xs text-slate-500">
                             Verified Organizer
                         </p>
@@ -102,13 +111,11 @@
                     </p>
 
                     <h2 class="text-5xl font-black">
-
                         Rp {{ number_format($event->price,0,',','.') }}
 
                         <span class="text-lg font-medium text-indigo-200">
                             / orang
                         </span>
-
                     </h2>
 
                     <p class="mt-4 text-indigo-100 flex items-center gap-2">

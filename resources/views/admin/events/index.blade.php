@@ -7,88 +7,117 @@
         <h2 class="text-2xl font-bold">Manajemen Event</h2>
 
         <a href="{{ route('admin.events.create') }}"
-            class="bg-indigo-600 text-white px-4 py-2 rounded font-semibold hover:bg-indigo-700">
+            class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-700 transition">
             Tambah Event
         </a>
     </div>
 
     @if(session('success'))
-        <div class="bg-green-100 text-green-700 p-4 rounded mb-5 border border-green-200">
+        <div class="bg-green-100 border border-green-200 text-green-700 px-4 py-3 rounded-lg mb-6">
             {{ session('success') }}
         </div>
     @endif
 
-    <div class="overflow-x-auto">
+    <div class="overflow-x-auto bg-white rounded-xl shadow">
 
-        <table class="w-full bg-white rounded-lg shadow-sm border border-gray-200 text-left">
+        <table class="w-full">
 
-            <thead>
-                <tr class="bg-gray-50 border-b border-gray-200">
-                    <th class="p-4 font-semibold text-gray-600">Poster</th>
-                    <th class="p-4 font-semibold text-gray-600">Judul Event</th>
-                    <th class="p-4 font-semibold text-gray-600">Kategori</th>
-                    <th class="p-4 font-semibold text-gray-600">Tanggal</th>
-                    <th class="p-4 font-semibold text-gray-600">Aksi Pilihan</th>
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="p-4 text-left">Poster</th>
+                    <th class="p-4 text-left">Judul Event</th>
+                    <th class="p-4 text-left">Kategori</th>
+                    <th class="p-4 text-left">Tanggal</th>
+                    <th class="p-4 text-center">Aksi</th>
                 </tr>
             </thead>
 
             <tbody>
 
-                @foreach($events as $event)
+                @forelse($events as $event)
 
-                <tr class="border-b border-gray-100 hover:bg-gray-50">
+                <tr class="border-b hover:bg-gray-50">
 
                     <td class="p-4">
-                        <img
-                            src="{{ ($event->poster_path && Storage::disk('public')->exists($event->poster_path))
-                                ? asset('storage/'.$event->poster_path)
-                                : 'https://placehold.co/100x120' }}"
-                            class="w-16 h-20 rounded-xl object-cover shadow-sm">
+
+                        @if($event->poster_path)
+
+                            <img
+                                src="{{ asset($event->poster_path) }}"
+                                alt="{{ $event->title }}"
+                                class="w-20 h-24 object-cover rounded-lg border">
+
+                        @else
+
+                            <img
+                                src="https://placehold.co/100x120?text=No+Image"
+                                class="w-20 h-24 object-cover rounded-lg border">
+
+                        @endif
+
                     </td>
 
-                    <td class="p-4 text-gray-800">
+                    <td class="p-4 font-semibold">
                         {{ $event->title }}
                     </td>
 
-                    <td class="p-4 text-indigo-600">
+                    <td class="p-4">
                         {{ $event->category->name ?? '-' }}
                     </td>
 
-                    <td class="p-4 text-gray-600">
-                        {{ \Carbon\Carbon::parse($event->date)->format('d M Y, H:i') }}
+                    <td class="p-4">
+                        {{ \Carbon\Carbon::parse($event->date)->format('d M Y H:i') }}
                     </td>
 
-                    <td class="p-4 flex gap-2">
+                    <td class="p-4">
 
-                        <a href="{{ route('admin.events.edit', $event->id) }}"
-                            class="bg-blue-50 text-blue-600 border border-blue-200 px-3 py-1.5 rounded text-sm font-semibold hover:bg-blue-600 hover:text-white transition">
-                            Edit
-                        </a>
+                        <div class="flex gap-2 justify-center">
 
-                        <form action="{{ route('admin.events.destroy', $event->id) }}"
-                            method="POST"
-                            onsubmit="return confirm('Anda yakin ingin menghapus data acara ini secara permanen?');">
+                            <a href="{{ route('admin.events.edit', $event->id) }}"
+                                class="bg-blue-500 text-white px-3 py-2 rounded hover:bg-blue-600">
+                                Edit
+                            </a>
 
-                            @csrf
-                            @method('DELETE')
+                            <form
+                                action="{{ route('admin.events.destroy', $event->id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Yakin ingin menghapus event ini?')">
 
-                            <button type="submit"
-                                class="bg-red-100 text-red-600 border border-red-200 px-3 py-1.5 rounded text-sm font-semibold hover:bg-red-600 hover:text-white transition">
-                                Hapus
-                            </button>
+                                @csrf
+                                @method('DELETE')
 
-                        </form>
+                                <button
+                                    type="submit"
+                                    class="bg-red-500 text-white px-3 py-2 rounded hover:bg-red-600">
+                                    Hapus
+                                </button>
+
+                            </form>
+
+                        </div>
 
                     </td>
 
                 </tr>
 
-                @endforeach
+                @empty
+
+                <tr>
+                    <td colspan="5" class="text-center p-8 text-gray-500">
+                        Belum ada data event.
+                    </td>
+                </tr>
+
+                @endforelse
 
             </tbody>
 
         </table>
 
+    </div>
+
+    <div class="mt-6">
+        {{ $events->links() }}
     </div>
 
 </div>

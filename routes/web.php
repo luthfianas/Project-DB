@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\EventController;
@@ -14,12 +15,14 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\TransactionController;
 
+/*
+|--------------------------------------------------------------------------
+| PUBLIC ROUTES
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
-
-// =========================
-// PUBLIC ROUTES
-// =========================
 
 // Detail Event
 Route::get('/events/{event}', [EventController::class, 'show'])
@@ -32,13 +35,42 @@ Route::get('/checkout/{event}', [CheckoutController::class, 'create'])
 Route::post('/checkout/{event}', [CheckoutController::class, 'store'])
     ->name('checkout.store');
 
+// Payment Midtrans
+Route::get('/payment/{order_id}', [CheckoutController::class, 'payment'])
+    ->name('checkout.payment');
+
+// Success Payment
+Route::get('/payment/success/{order_id}', [CheckoutController::class, 'success'])
+    ->name('checkout.success');
+
 // Tiket Saya
 Route::get('/my-ticket', [TicketController::class, 'index'])
     ->name('ticket');
 
-// =========================
-// ADMIN ROUTES
-// =========================
+/*
+|--------------------------------------------------------------------------
+| TEST STORAGE
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/tes-gambar', function () {
+
+    $event = \App\Models\Event::latest()->first();
+
+    if (!$event) {
+        return 'BELUM ADA EVENT';
+    }
+
+    return Storage::disk('public')->exists($event->poster_path)
+        ? 'ADA'
+        : 'TIDAK ADA';
+});
+
+/*
+|--------------------------------------------------------------------------
+| ADMIN ROUTES
+|--------------------------------------------------------------------------
+*/
 
 Route::prefix('admin')->name('admin.')->group(function () {
 
@@ -103,4 +135,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/partners/{id}', [PartnerController::class, 'destroy'])
             ->name('partners.destroy');
     });
+
 });

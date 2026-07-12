@@ -117,27 +117,23 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 
 @foreach($events as $event)
 
-<div
-    class="group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden">
+<div class="group bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 overflow-hidden">
 
     <div class="relative overflow-hidden aspect-[3/4]">
 
-        <img src="{{ ($event->poster_path && Storage::disk('public')->exists($event->poster_path))
-            ? asset('storage/' . $event->poster_path)
-            : 'https://placehold.co/200x600' }}"
+        <img
+            src="{{ $event->poster_path ? asset($event->poster_path) : 'https://placehold.co/200x600' }}"
             alt="{{ $event->title }}"
             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
 
-        <div
-            class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur rounded-lg text-xs font-bold uppercase text-indigo-600">
-
+        <div class="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur rounded-lg text-xs font-bold uppercase text-indigo-600">
             {{ $event->category->name }}
-
         </div>
+
     </div>
 
     <div class="p-6">
@@ -147,26 +143,22 @@
         </h3>
 
         <div class="flex items-center gap-2 text-slate-500 text-sm mb-4">
-
-            <i class="fa-solid fa-clock w-4 h-4 text-center"></i>
-
+            <i class="fa-solid fa-clock"></i>
             <span>
-                {{ $event->date }}
+                {{ \Carbon\Carbon::parse($event->date)->format('d M Y, H:i') }}
             </span>
-
         </div>
 
         <div class="flex justify-between items-center pt-4 border-t">
 
             <span class="text-2xl font-black text-indigo-600">
-                Rp {{ number_format($event->price, 0, ',', '.') }}
+                Rp {{ number_format($event->price,0,',','.') }}
             </span>
 
-            <a href="{{ route('events.show', $event->id) }}"
-                class="px-5 py-2 bg-indigo-50 text-indigo-600 rounded-xl font-bold hover:bg-indigo-600 hover:text-white transition-all duration-300 flex items-center gap-2">
+            <a href="{{ route('events.show',$event->id) }}"
+               class="px-5 py-2 bg-indigo-50 text-indigo-600 rounded-xl font-bold hover:bg-indigo-600 hover:text-white transition flex items-center gap-2">
 
-                <i class="fa-solid fa-eye w-4 h-4"></i>
-
+                <i class="fa-solid fa-eye"></i>
                 Lihat Detail
 
             </a>
@@ -178,7 +170,8 @@
 </div>
 
 @endforeach
-        </div>
+
+</div>
     </section>
 
     {{-- Partners Section --}}
