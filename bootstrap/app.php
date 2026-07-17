@@ -11,9 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // Daftarkan middleware alias untuk proteksi admin
-        $middleware->alias([
-            'admin' => \App\Http\Middleware\IsAdmin::class,
+    // Mengecualikan route webhook Midtrans dari blokir CSRF
+    $middleware->validateCsrfTokens(except: [
+        '/midtrans/callback',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
